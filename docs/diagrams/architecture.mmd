@@ -1,0 +1,45 @@
+graph LR
+    APPS["Other apps"]
+    SESS["Media sessions"]
+    TEL["Telephony + system events"]
+    GH["GitHub Releases"]
+
+    LIS["NotificationListenerService"]
+    REPO["Notification Repository"]
+    OVL["Overlay Service"]
+    VM["IslandViewModel"]
+    UI["Compose Island UI<br/>collapsed pill / expanded card"]
+    MSW["MediaSessionWatcher"]
+    LYR["Lyrics chain"]
+    SER["SystemEventReceiver"]
+    CAR["CallAudioRouter"]
+    SSW["ScreenshotWatcher"]
+    SET["Settings - DataStore"]
+    HIST["History DB - opt-in"]
+    UPD["GitHubApiService"]
+
+    LEGEND["Shaded = Android system<br/>or outside the app"]
+
+    APPS -- "notifications +<br/>WearableExtender actions" --> LIS
+    LIS -- "notification snapshot" --> REPO
+    REPO -- "island state" --> VM
+    OVL -- "hosts overlay window" --> UI
+    VM -- "UI state flow" --> UI
+    SESS -- "active sessions" --> MSW
+    MSW -- "track + playback state" --> VM
+    VM -- "title + artist" --> LYR
+    LYR -- "synced lyrics lines" --> VM
+    TEL -- "charging, calls, timers,<br/>Wi-Fi, Bluetooth broadcasts" --> SER
+    SER -- "system event cards" --> REPO
+    UI -- "speaker toggle tap" --> CAR
+    CAR -- "audio route change" --> TEL
+    SSW -- "new screenshot" --> REPO
+    SET -- "settings flow:<br/>gates + switches" --> LIS
+    SET -- "settings flow" --> VM
+    LIS -- "save if history ON" --> HIST
+    UPD -- "release check" --> GH
+    GH -- "latest version info" --> UPD
+    UPD -- "update available" --> VM
+
+    classDef ext fill:#fde68a,stroke:#b45309,color:#000
+    class APPS,SESS,TEL,GH ext

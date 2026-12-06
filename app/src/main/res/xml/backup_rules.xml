@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Aether Island — backup rules (pre-Android 12 full backup).
+  Settings and preferences back up normally. The on-device notification
+  history database and the debug log NEVER leave the device: they can hold
+  other apps' notification text.
+-->
+<full-backup-content>
+    <exclude
+        domain="database"
+        path="smart_island_notification_history.db" />
+    <exclude
+        domain="file"
+        path="smartisland_debug_log.txt" />
+</full-backup-content>

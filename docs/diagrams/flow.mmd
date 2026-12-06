@@ -1,0 +1,19 @@
+graph TD
+    A["Another app posts<br/>a notification"] --> B["Listener captures snapshot<br/>+ WearableExtender actions"]
+    B --> C{"Per-app filter:<br/>app allowed?"}
+    C -- "No" --> X["Dropped -<br/>no island"]
+    C -- "Yes" --> D{"Mirror Only ON?"}
+    D -- "Yes" --> E["Remove from system shade,<br/>keep in island"]
+    D -- "No" --> F["Stays in shade<br/>and island"]
+    E --> G["Repository stores<br/>the snapshot"]
+    F --> G
+    G --> H["Island pill appears<br/>at the top"]
+    H --> I["User taps to expand"]
+    I --> J{"What kind<br/>of card?"}
+    J -- "Message" --> K["Expanded card<br/>with action chips"]
+    K --> L["Tap a chip: fires the app's<br/>own PendingIntent"]
+    J -- "Music" --> M["Media session gives<br/>track + playback state"]
+    M --> N["Lyrics chain tries in order:<br/>BiniLyrics, BetterLyrics,<br/>KuGou, LRCLIB"]
+    N --> O["Word-by-word lyrics<br/>on the music card"]
+    J -- "Call" --> P["Call card: live timer,<br/>answer / end controls"]
+    P --> Q["Speaker toggle via<br/>CallAudioRouter"]

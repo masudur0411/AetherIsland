@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Aether Island — data extraction rules (Android 12+).
+  Settings and preferences transfer/back up normally. The on-device
+  notification history database and the debug log are excluded from BOTH
+  cloud backup and device-to-device transfer: they can hold other apps'
+  notification text.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <include
+            domain="sharedpref"
+            path="." />
+        <exclude
+            domain="database"
+            path="smart_island_notification_history.db" />
+        <exclude
+            domain="file"
+            path="smartisland_debug_log.txt" />
+    </cloud-backup>
+    <device-transfer>
+        <include
+            domain="sharedpref"
+            path="." />
+        <exclude
+            domain="database"
+            path="smart_island_notification_history.db" />
+        <exclude
+            domain="file"
+            path="smartisland_debug_log.txt" />
+    </device-transfer>
+</data-extraction-rules>
