@@ -11,6 +11,9 @@ import android.content.Context
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -213,7 +216,13 @@ fun BatteryExpanded(
                                 )
                             )
                         }
-                )
+                ) {
+                    // Aether v1.2: charging animation style (only while a charger is connected).
+                    val chargeStyle = com.agupta07505.smartisland.model.AetherChargeStyles.normalize(settings.aetherChargeAnimStyle)
+                    if (visual == BatteryVisual.PluggedIn && chargeStyle != "classic") {
+                        ChargingFx(style = chargeStyle, modifier = Modifier.fillMaxSize())
+                    }
+                }
 
                 Box(
                     modifier = Modifier
@@ -235,6 +244,65 @@ fun BatteryExpanded(
                     .height(12.dp)
                     .background(LocalIslandPalette.current.tint(0.4f), shape = RoundedCornerShape(topEnd = 3.dp, bottomEnd = 3.dp))
             )
+        }
+    }
+}
+
+/** Aether v1.2: the animated overlay on the charging bar. Styles: pulse, wave, bolt. */
+@Composable
+private fun ChargingFx(style: String, modifier: Modifier = Modifier) {
+    val transition = androidx.compose.animation.core.rememberInfiniteTransition(label = "chargingFx")
+    when (style) {
+        "pulse" -> {
+            val a by transition.animateFloat(
+                initialValue = 0.02f,
+                targetValue = 0.38f,
+                animationSpec = androidx.compose.animation.core.infiniteRepeatable(
+                    tween(900, easing = FastOutSlowInEasing),
+                    androidx.compose.animation.core.RepeatMode.Reverse
+                ),
+                label = "pulse"
+            )
+            Box(modifier.background(Color.White.copy(alpha = a), RoundedCornerShape(6.dp)))
+        }
+        "wave" -> {
+            val phase by transition.animateFloat(
+                initialValue = 0f,
+                targetValue = 1f,
+                animationSpec = androidx.compose.animation.core.infiniteRepeatable(
+                    tween(1400, easing = androidx.compose.animation.core.LinearEasing)
+                ),
+                label = "wave"
+            )
+            Box(
+                modifier
+                    .clip(RoundedCornerShape(6.dp))
+                    .drawBehind {
+                        val band = size.width * 0.6f
+                        val x = -band + phase * (size.width + band)
+                        drawRect(
+                            brush = Brush.horizontalGradient(
+                                colors = listOf(Color.Transparent, Color.White.copy(alpha = 0.55f), Color.Transparent),
+                                startX = x,
+                                endX = x + band
+                            )
+                        )
+                    }
+            )
+        }
+        "bolt" -> {
+            val a by transition.animateFloat(
+                initialValue = 0.35f,
+                targetValue = 1f,
+                animationSpec = androidx.compose.animation.core.infiniteRepeatable(
+                    tween(700, easing = FastOutSlowInEasing),
+                    androidx.compose.animation.core.RepeatMode.Reverse
+                ),
+                label = "bolt"
+            )
+            Box(modifier, contentAlignment = Alignment.Center) {
+                Text(text = "\u26A1", fontSize = 15.sp, modifier = Modifier.graphicsLayer { alpha = a })
+            }
         }
     }
 }

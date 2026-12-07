@@ -267,6 +267,14 @@ class SmartIslandSettingsRepository(private val context: Context) {
         val AetherQuickAccessEnabled = booleanPreferencesKey("aether_quick_access_enabled")
         val AetherPerAppFilterEnabled = booleanPreferencesKey("aether_per_app_filter_enabled")
         val AetherCallSpeakerEnabled = booleanPreferencesKey("aether_call_speaker_enabled")
+        val AetherThemeId = stringPreferencesKey("aether_theme_id")
+        val AetherAccentColor = longPreferencesKey("aether_accent_color")
+        val AetherAlbumEdgeEnabled = booleanPreferencesKey("aether_album_edge_enabled")
+        val AetherPositionPresets = stringPreferencesKey("aether_position_presets")
+        val AetherChargeAnimStyle = stringPreferencesKey("aether_charge_anim_style")
+        val AetherAppSchedules = stringPreferencesKey("aether_app_schedules")
+        val AetherAppStyles = stringPreferencesKey("aether_app_styles")
+        val AetherFixedSlotMode = intPreferencesKey("aether_fixed_slot_mode")
         /** Set once the landscape shape was moved to the top-middle pill. */
         val LandscapePillMigrated = booleanPreferencesKey("landscape_pill_migrated_l2")
     }
@@ -685,7 +693,17 @@ class SmartIslandSettingsRepository(private val context: Context) {
                 aetherEqualizerEnabled = prefs[Keys.AetherEqualizerEnabled] ?: defaults.aetherEqualizerEnabled,
                 aetherQuickAccessEnabled = prefs[Keys.AetherQuickAccessEnabled] ?: defaults.aetherQuickAccessEnabled,
                 aetherPerAppFilterEnabled = prefs[Keys.AetherPerAppFilterEnabled] ?: defaults.aetherPerAppFilterEnabled,
-                aetherCallSpeakerEnabled = prefs[Keys.AetherCallSpeakerEnabled] ?: defaults.aetherCallSpeakerEnabled
+                aetherCallSpeakerEnabled = prefs[Keys.AetherCallSpeakerEnabled] ?: defaults.aetherCallSpeakerEnabled,
+                aetherV12 = com.agupta07505.smartisland.model.AetherV12(
+                    themeId = prefs[Keys.AetherThemeId] ?: defaults.aetherThemeId,
+                    accentColor = prefs[Keys.AetherAccentColor] ?: defaults.aetherAccentColor,
+                    albumEdgeEnabled = prefs[Keys.AetherAlbumEdgeEnabled] ?: defaults.aetherAlbumEdgeEnabled,
+                    positionPresets = prefs[Keys.AetherPositionPresets] ?: defaults.aetherPositionPresets,
+                    chargeAnimStyle = prefs[Keys.AetherChargeAnimStyle] ?: defaults.aetherChargeAnimStyle,
+                    appSchedules = prefs[Keys.AetherAppSchedules] ?: defaults.aetherAppSchedules,
+                    appStyles = prefs[Keys.AetherAppStyles] ?: defaults.aetherAppStyles,
+                    fixedSlotMode = prefs[Keys.AetherFixedSlotMode] ?: defaults.aetherFixedSlotMode
+                )
             )
         }
 
@@ -704,6 +722,14 @@ class SmartIslandSettingsRepository(private val context: Context) {
     suspend fun setAetherQuickAccessEnabled(value: Boolean) = editSafely { it[Keys.AetherQuickAccessEnabled] = value }
     suspend fun setAetherPerAppFilterEnabled(value: Boolean) = editSafely { it[Keys.AetherPerAppFilterEnabled] = value }
     suspend fun setAetherCallSpeakerEnabled(value: Boolean) = editSafely { it[Keys.AetherCallSpeakerEnabled] = value }
+    suspend fun setAetherThemeId(value: String) = editSafely { it[Keys.AetherThemeId] = value }
+    suspend fun setAetherAccentColor(value: Long) = editSafely { it[Keys.AetherAccentColor] = value }
+    suspend fun setAetherAlbumEdgeEnabled(value: Boolean) = editSafely { it[Keys.AetherAlbumEdgeEnabled] = value }
+    suspend fun setAetherPositionPresets(value: String) = editSafely { it[Keys.AetherPositionPresets] = value }
+    suspend fun setAetherChargeAnimStyle(value: String) = editSafely { it[Keys.AetherChargeAnimStyle] = value }
+    suspend fun setAetherAppSchedules(value: String) = editSafely { it[Keys.AetherAppSchedules] = value }
+    suspend fun setAetherAppStyles(value: String) = editSafely { it[Keys.AetherAppStyles] = value }
+    suspend fun setAetherFixedSlotMode(value: Int) = editSafely { it[Keys.AetherFixedSlotMode] = value }
     suspend fun setEnableShadow(value: Boolean) = editSafely { it[Keys.EnableShadow] = value }
     suspend fun setExpandedBlurEnabled(value: Boolean) = editSafely { it[Keys.ExpandedBlurEnabled] = value }
     /** Picks Off or Card blur. */
@@ -1745,6 +1771,14 @@ class SmartIslandSettingsRepository(private val context: Context) {
         prefs[Keys.AetherQuickAccessEnabled] = settings.aetherQuickAccessEnabled
         prefs[Keys.AetherPerAppFilterEnabled] = settings.aetherPerAppFilterEnabled
         prefs[Keys.AetherCallSpeakerEnabled] = settings.aetherCallSpeakerEnabled
+        prefs[Keys.AetherThemeId] = settings.aetherThemeId
+        prefs[Keys.AetherAccentColor] = settings.aetherAccentColor
+        prefs[Keys.AetherAlbumEdgeEnabled] = settings.aetherAlbumEdgeEnabled
+        prefs[Keys.AetherPositionPresets] = settings.aetherPositionPresets
+        prefs[Keys.AetherChargeAnimStyle] = settings.aetherChargeAnimStyle
+        prefs[Keys.AetherAppSchedules] = settings.aetherAppSchedules
+        prefs[Keys.AetherAppStyles] = settings.aetherAppStyles
+        prefs[Keys.AetherFixedSlotMode] = settings.aetherFixedSlotMode
     }
 
     suspend fun resetAllSettings() {

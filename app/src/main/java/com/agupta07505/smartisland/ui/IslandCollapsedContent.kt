@@ -283,12 +283,12 @@ fun IslandCollapsedContent(
                         ),
                         Color(settings.batteryColor)
                     )
-                    // Aether v1.1: while charging with a live watts reading, the pill shows
-                    // percent + watts ("72% 18.4W"); the full line is on the expanded card.
-                    val wattsPart = notification?.chargingDetail
-                        ?.substringBefore(" · ")
-                        ?.takeIf { it.endsWith(" W") }
-                        ?.replace(" ", "")
+                    // Aether v1.1 / v1.2.2: while charging with a live watts reading, the pill shows
+                    // percent + watts ("72% 18.4W"); the full line is on the expanded card. The label
+                    // comes from the card's own chargingDetail — the same live line the expanded card
+                    // prints — via the shared extractor in WidgetIslandContent.
+                    val wattsPart = com.agupta07505.smartisland.model.WidgetIslandContent
+                        .chargingWattsLabel(notification?.chargingDetail)
                     Text(
                         text = if (wattsPart != null) "$pctText $wattsPart" else pctText,
                         color = textColor,

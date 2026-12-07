@@ -700,7 +700,7 @@ private fun TopContributorsCard(
                     contributor = GitHubContributor(
                         login = "masudur0411",
                         avatarUrl = "",
-                        htmlUrl = "https://github.com/masudur0411",
+                        htmlUrl = BrandLinks.PROFILE_URL,
                         contributions = 100
                     )
                 ) {
@@ -708,7 +708,7 @@ private fun TopContributorsCard(
                         GitHubContributor(
                             login = "masudur0411",
                             avatarUrl = "",
-                            htmlUrl = "https://github.com/masudur0411",
+                            htmlUrl = BrandLinks.PROFILE_URL,
                             contributions = 100
                         )
                     )

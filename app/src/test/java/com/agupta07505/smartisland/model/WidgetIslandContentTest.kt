@@ -142,6 +142,20 @@ class WidgetIslandContentTest {
     }
 
     @Test
+    fun chargingWattsLabelFromDetailLine() {
+        // The full line the charging card carries: watts first, then the time to full.
+        assertEquals("18.4W", WidgetIslandContent.chargingWattsLabel("18.4 W · ~42 min to full"))
+        // A line with only the watts reading.
+        assertEquals("18.4W", WidgetIslandContent.chargingWattsLabel("18.4 W"))
+        // The watts segment is found wherever it sits in the line.
+        assertEquals("33.0W", WidgetIslandContent.chargingWattsLabel("~18 min to full · 33.0 W"))
+        // No watts reading in the line: no label.
+        assertNull(WidgetIslandContent.chargingWattsLabel("~42 min to full"))
+        assertNull(WidgetIslandContent.chargingWattsLabel(""))
+        assertNull(WidgetIslandContent.chargingWattsLabel(null))
+    }
+
+    @Test
     fun batteryTexts() {
         assertEquals("8.4 W", WidgetIslandContent.wattsText(8.4))
         assertEquals("4.20 V", WidgetIslandContent.voltsText(4200))

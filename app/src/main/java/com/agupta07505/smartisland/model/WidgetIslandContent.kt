@@ -107,6 +107,22 @@ object WidgetIslandContent {
 
     fun wattsText(watts: Double): String = String.format(Locale.US, "%.1f W", watts)
 
+    /**
+     * Aether v1.2.2: the compact watts label ("18.4W") for a charging detail line such as
+     * "18.4 W · ~42 min to full" — the segment of the line that carries the watts reading,
+     * with its space removed, as the collapsed pill shows it next to the percentage. The
+     * watts segment is searched anywhere in the line, not only at the front, so the pill
+     * keeps the reading whatever order the parts of the line arrive in. Null when the line
+     * carries no watts reading (or is blank), so the pill then shows the percentage alone.
+     */
+    fun chargingWattsLabel(chargingDetail: String?): String? {
+        if (chargingDetail.isNullOrBlank()) return null
+        return chargingDetail.split(" · ")
+            .map { it.trim() }
+            .firstOrNull { it.endsWith(" W") }
+            ?.replace(" ", "")
+    }
+
     fun voltsText(voltageMv: Int): String = String.format(Locale.US, "%.2f V", voltageMv / 1_000.0)
 
     /**

@@ -462,8 +462,13 @@ class IslandViewModel(
      */
     val visibleNotifications: StateFlow<List<IslandNotification>> = combine(
         visibleUnordered,
-        popupKey
-    ) { list, popup -> IslandPriority.order(list, popup) }.stateIn(
+        popupKey,
+        rawSettings
+    ) { list, popup, cfg ->
+        com.agupta07505.smartisland.model.AetherFixedSlots.apply(
+            IslandPriority.order(list, popup), cfg.aetherFixedSlotMode
+        )
+    }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.Eagerly,
         initialValue = emptyList()

@@ -7,6 +7,32 @@ The format is inspired by Keep a Changelog. This project is licensed under GPL-3
 > [NOTICE.md](NOTICE.md). The upstream project's own changelog (up to Smart Island
 > 7.6.0, October 2026) is preserved in the project's history.
 
+## [1.2.2] - 2026-12-06
+
+- **Charging wattage on the compact island card too** — while charging, the collapsed island now shows the live wattage next to the percentage (for example "81% 18.4W"), not only in the expanded view
+- **Lyrics tap opens the lyrics card** — tapping the lyrics on the music card now opens the lyrics card; tapping the music still opens the app
+
+## [1.2.1] - 2026-12-06
+
+- **Demo tab covers the Aether features** — the Demo tab now has "Aether v1.1" and "Aether v1.2" sample cards: the equalizer + spinning-art music card, an ongoing call with timer and speakerphone, the timer card, the screenshot card, charging with wattage and time-to-full, a pinned progress card, the quick access row, the Aurora / Sunset / Ocean theme previews, the Pulse / Wave / Bolt charging animations, the album-art edge music card, the karaoke lyrics card and the music + timer fixed-slots pair. Theme and charging-style samples apply their look while they show; clearing the sample brings your own look back
+
+## [1.2.0] - 2026-12-06
+
+- **Island themes + accent colour** — six ready-made looks (Classic, Midnight, Aurora, Sunset, Ocean, Rose) and a colour for the island's edge
+- **Position presets** — Default, Compact and Wide, plus three slots that save your current position
+- **Charging animation styles** — Classic, Pulse, Wave and Bolt on the charging bar
+- **Lyrics share card** — "Share card" in the lyrics view makes a picture of the current lines and opens the share sheet
+- **Offline lyrics** — lyrics that loaded once are saved on the phone and show again without internet
+- **Album art edge** — the island's edge takes the colour of the cover while music plays
+- **Time windows per app** — an app's notifications show in the island only between the times you set
+- **Per-app island style** — each app can have its own edge colour
+- **Fixed dual-island slots** — music and timer keep their own place; calls and navigation still come first
+- Backup now also saves the Aether v1.1 switches and all of the above
+
+## [1.1.6] - 2026-12-06
+
+- **GitHub links fixed** — every GitHub link inside the app (welcome popup, About, Support, Contribute) now opens the Aether Island repository instead of the developer profile; the Developer Contact button still opens the profile, as intended
+
 ## [1.1.5] - 2026-12-04
 
 - **Honest privacy policy** — PRIVACY.md rewritten for Aether Island: it now states plainly that the app uses the internet for update checks, and that notification history is an opt-in, on-device feature

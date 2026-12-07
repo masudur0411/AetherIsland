@@ -48,8 +48,8 @@ android {
         applicationId = "com.aetherisland.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 9
-        versionName = "1.1.5"
+        versionCode = 13
+        versionName = "1.2.2"
     }
 
     buildFeatures {

@@ -162,3 +162,29 @@ internal fun Modifier.lockCueOutline(shape: Density.() -> Shape, cue: () -> Floa
         )
     }
 }
+
+/**
+ * Aether v1.2: a thin coloured edge around the island shell (album-art colour, per-app style or theme accent).
+ * [color] and [alpha] are read while drawing, so a colour change never recomposes the island.
+ */
+internal fun Modifier.islandAccentEdge(
+    radius: () -> Dp,
+    squareTop: Boolean,
+    color: () -> Color?,
+    alpha: () -> Float = { 1f }
+): Modifier = drawWithContent {
+    drawContent()
+    val c = color()
+    val a = alpha()
+    if (c != null && a > 0.01f) {
+        val outline = islandShellShape(radius().toPx(), squareTop).createOutline(size, layoutDirection, this)
+        val path = Path()
+        when (outline) {
+            is Outline.Rectangle -> path.addRect(outline.rect)
+            is Outline.Rounded -> path.addRoundRect(outline.roundRect)
+            is Outline.Generic -> path.addPath(outline.path)
+        }
+        // The shell is clipped to its own shape, so a stroke twice as wide shows half of it inside.
+        drawPath(path, c.copy(alpha = a), style = androidx.compose.ui.graphics.drawscope.Stroke(width = 3.dp.toPx()))
+    }
+}

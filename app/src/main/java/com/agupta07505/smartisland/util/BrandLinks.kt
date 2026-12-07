@@ -7,8 +7,11 @@ package com.agupta07505.smartisland.util
  * edit the two values below and rebuild — nothing else needs touching.
  */
 object BrandLinks {
-    /** The developer's GitHub profile. */
-    const val GITHUB_URL = "https://github.com/masudur0411"
+    /** The app's public GitHub repository. */
+    const val GITHUB_URL = "https://github.com/masudur0411/AetherIsland"
+
+    /** The developer's own GitHub profile (person, not project). */
+    const val PROFILE_URL = "https://github.com/masudur0411"
 
     /** The owner's own Telegram channel: "Aether Family". */
     const val TELEGRAM_URL = "https://t.me/aether_family"

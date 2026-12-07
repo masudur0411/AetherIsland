@@ -59,6 +59,7 @@ import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Apps
 import com.agupta07505.smartisland.ui.sections.UpdatesAndDownloadsSection
 import com.agupta07505.smartisland.ui.sections.SupportSection
+import com.agupta07505.smartisland.ui.sections.AetherV12FeaturesSection
 import com.agupta07505.smartisland.ui.sections.DeveloperOptionsSection
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.People
@@ -500,6 +501,12 @@ fun SmartIslandHomeScreen(
                                 settings = settings,
                                 repository = resolvedRepository
                             )
+                            // Aether v1.2: themes, edge colour, position presets, charging animation,
+                            // fixed music/timer slots and per-app rules
+                            AetherV12FeaturesSection(
+                                settings = settings,
+                                repository = resolvedRepository
+                            )
                         }
 
                         StudioTab.Position -> {
@@ -547,7 +554,8 @@ fun SmartIslandHomeScreen(
                         StudioTab.Demo -> {
                             DemoSection(
                                 settings = settings,
-                                notificationRepository = resolvedNotificationRepository
+                                notificationRepository = resolvedNotificationRepository,
+                                settingsRepository = resolvedRepository
                             )
                         }
 

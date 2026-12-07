@@ -441,10 +441,34 @@ fun IslandOverlayView(
             label = "pillContentAlpha"
         )
         val pillContentFade = Modifier.graphicsLayer { alpha = pillContentAlpha.value }
+        // Aether v1.2: edge colour = the app's own style, else the album art (music), else the theme accent.
+        val edgeAppStyles = remember(settings.aetherAppStyles) {
+            com.agupta07505.smartisland.model.AetherAppRules.parseStyles(settings.aetherAppStyles)
+        }
+        val edgeArtTint = remember(activeNotification?.key, activeNotification?.largeIcon, activeMode) {
+            if (activeMode == IslandMode.Music && activeNotification != null) {
+                com.agupta07505.smartisland.util.MediaArt.quick(activeNotification).tint
+            } else null
+        }
+        val edgeTarget = com.agupta07505.smartisland.model.AetherEdge.resolve(
+            appStyles = edgeAppStyles,
+            packageName = activeNotification?.packageName,
+            albumEdgeEnabled = settings.aetherAlbumEdgeEnabled,
+            isMusic = activeMode == IslandMode.Music,
+            artHue = edgeArtTint?.hue,
+            artSaturation = edgeArtTint?.saturation ?: 0f,
+            themeAccent = settings.aetherAccentColor
+        )
+        val edgeAnim = androidx.compose.animation.animateColorAsState(
+            targetValue = edgeTarget?.let { androidx.compose.ui.graphics.Color(it.toInt()) }
+                ?: androidx.compose.ui.graphics.Color.Transparent,
+            animationSpec = androidx.compose.animation.core.tween(350),
+            label = "islandEdgeColor"
+        )
         Box(
             modifier = Modifier
                 .graphicsLayer { alpha = if (ui.widgetIslandCovers() && !expanded) 0f else 1f }
-                .islandPillSurface(settings.forCard(mediaShell), layout, secondary, pillExit, switchScaleAnim, cb, ui, squareTop, pickerSideBySide, twoIslandsDrawn, { mediaShellOpacity.value }, reportBounds = surfaceBack, shellHidden = { closingOntoIdle() || FaceIdShell.covering }, palette = palette)
+                .islandPillSurface(settings.forCard(mediaShell), layout, secondary, pillExit, switchScaleAnim, cb, ui, squareTop, pickerSideBySide, twoIslandsDrawn, { mediaShellOpacity.value }, reportBounds = surfaceBack, shellHidden = { closingOntoIdle() || FaceIdShell.covering }, palette = palette, edgeColor = { edgeAnim.value.takeIf { it.alpha > 0.01f } })
                 .islandMainGestures(
                     settings = settings,
                     isInputActive = isInputActive,

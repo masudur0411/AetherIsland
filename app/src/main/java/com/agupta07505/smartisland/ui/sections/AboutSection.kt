@@ -364,7 +364,7 @@ fun AboutSection(
                         icon = { GithubIcon(tint = MaterialTheme.colorScheme.onSurface) },
                         label = "GitHub",
                         onClick = {
-                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(BrandLinks.GITHUB_URL))
+                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(BrandLinks.PROFILE_URL))
                             runCatchingLogged("AboutSection", "Failed to open GitHub profile") {
                                 context.startActivity(intent)
                             } ?: Toast.makeText(context, "Cannot open link", Toast.LENGTH_SHORT).show()

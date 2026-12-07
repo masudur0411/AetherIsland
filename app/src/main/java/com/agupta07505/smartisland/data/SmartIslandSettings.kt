@@ -409,8 +409,19 @@ data class SmartIslandSettings(
      * Call cards whose app gives no speaker button of its own (e.g. WhatsApp) gain an island
      * speakerphone toggle that routes audio through the system audio manager.
      */
-    val aetherCallSpeakerEnabled: Boolean = true
+    val aetherCallSpeakerEnabled: Boolean = true,
+    /** Aether v1.2 settings (themes, edge, presets, charging style, per-app rules, fixed slots) in one parameter, see [AetherV12]. */
+    val aetherV12: com.agupta07505.smartisland.model.AetherV12 = com.agupta07505.smartisland.model.AetherV12()
 ) {
+    val aetherThemeId: String get() = aetherV12.themeId
+    val aetherAccentColor: Long get() = aetherV12.accentColor
+    val aetherAlbumEdgeEnabled: Boolean get() = aetherV12.albumEdgeEnabled
+    val aetherPositionPresets: String get() = aetherV12.positionPresets
+    val aetherChargeAnimStyle: String get() = aetherV12.chargeAnimStyle
+    val aetherAppSchedules: String get() = aetherV12.appSchedules
+    val aetherAppStyles: String get() = aetherV12.appStyles
+    val aetherFixedSlotMode: Int get() = aetherV12.fixedSlotMode
+
     fun animationSpeed(isLandscape: Boolean): AnimationSpeed =
         AnimationSpeed.fromId(if (isLandscape) animSpeedLandscape else animSpeedPortrait)
 
@@ -426,8 +437,12 @@ data class SmartIslandSettings(
      * Aether v1.1: the per-app block list as the listener must enforce it — the stored list,
      * or nothing while the per-app master switch ([aetherPerAppFilterEnabled]) is off.
      */
-    fun effectiveDisabledNotificationPackages(): Set<String> =
-        if (aetherPerAppFilterEnabled) disabledNotificationPackages else emptySet()
+    fun effectiveDisabledNotificationPackages(): Set<String> {
+        val base = if (aetherPerAppFilterEnabled) disabledNotificationPackages else emptySet()
+        // Aether v1.2: apps with a time window are blocked outside it.
+        val closed = com.agupta07505.smartisland.model.AetherAppRules.closedPackagesNow(aetherAppSchedules)
+        return if (closed.isEmpty()) base else base + closed
+    }
 
     private fun notificationsSwitchedOff(eventId: String): Boolean =
         !notificationsEnabled && eventId == com.agupta07505.smartisland.model.IslandEvent.NOTIFICATION.id
@@ -550,6 +565,21 @@ data class SmartIslandSettings(
         settingsObj.put("enableMusicArtworkBackground", enableMusicArtworkBackground)
         settingsObj.put("enableNotificationBackdrop", enableNotificationBackdrop)
         settingsObj.put("deviceType", deviceType)
+        settingsObj.put("aetherDualIslandEnabled", aetherDualIslandEnabled)
+        settingsObj.put("aetherChargingWattageEnabled", aetherChargingWattageEnabled)
+        settingsObj.put("aetherScreenshotCardEnabled", aetherScreenshotCardEnabled)
+        settingsObj.put("aetherEqualizerEnabled", aetherEqualizerEnabled)
+        settingsObj.put("aetherQuickAccessEnabled", aetherQuickAccessEnabled)
+        settingsObj.put("aetherPerAppFilterEnabled", aetherPerAppFilterEnabled)
+        settingsObj.put("aetherCallSpeakerEnabled", aetherCallSpeakerEnabled)
+        settingsObj.put("aetherThemeId", aetherThemeId)
+        settingsObj.put("aetherAccentColor", aetherAccentColor)
+        settingsObj.put("aetherAlbumEdgeEnabled", aetherAlbumEdgeEnabled)
+        settingsObj.put("aetherPositionPresets", aetherPositionPresets)
+        settingsObj.put("aetherChargeAnimStyle", aetherChargeAnimStyle)
+        settingsObj.put("aetherAppSchedules", aetherAppSchedules)
+        settingsObj.put("aetherAppStyles", aetherAppStyles)
+        settingsObj.put("aetherFixedSlotMode", aetherFixedSlotMode)
         settingsObj.put("allowNetworkChecks", allowNetworkChecks)
         settingsObj.put("detectTransfersBySpeed", detectTransfersBySpeed)
         settingsObj.put("enableNotificationHistory", enableNotificationHistory)
@@ -924,6 +954,25 @@ data class SmartIslandSettings(
             }
 
             return SmartIslandSettings(
+                aetherDualIslandEnabled = obj.optBoolean("aetherDualIslandEnabled", defaults.aetherDualIslandEnabled),
+                aetherChargingWattageEnabled = obj.optBoolean("aetherChargingWattageEnabled", defaults.aetherChargingWattageEnabled),
+                aetherScreenshotCardEnabled = obj.optBoolean("aetherScreenshotCardEnabled", defaults.aetherScreenshotCardEnabled),
+                aetherEqualizerEnabled = obj.optBoolean("aetherEqualizerEnabled", defaults.aetherEqualizerEnabled),
+                aetherQuickAccessEnabled = obj.optBoolean("aetherQuickAccessEnabled", defaults.aetherQuickAccessEnabled),
+                aetherPerAppFilterEnabled = obj.optBoolean("aetherPerAppFilterEnabled", defaults.aetherPerAppFilterEnabled),
+                aetherCallSpeakerEnabled = obj.optBoolean("aetherCallSpeakerEnabled", defaults.aetherCallSpeakerEnabled),
+                aetherV12 = com.agupta07505.smartisland.model.AetherV12(
+                    themeId = obj.optString("aetherThemeId", defaults.aetherThemeId).take(32),
+                    accentColor = if (obj.has("aetherAccentColor")) obj.optLong("aetherAccentColor", 0L) else 0L,
+                    albumEdgeEnabled = obj.optBoolean("aetherAlbumEdgeEnabled", defaults.aetherAlbumEdgeEnabled),
+                    positionPresets = obj.optString("aetherPositionPresets", "").take(4000),
+                    chargeAnimStyle = com.agupta07505.smartisland.model.AetherChargeStyles.normalize(
+                        obj.optString("aetherChargeAnimStyle", defaults.aetherChargeAnimStyle).take(16)
+                    ),
+                    appSchedules = obj.optString("aetherAppSchedules", "").take(20000),
+                    appStyles = obj.optString("aetherAppStyles", "").take(20000),
+                    fixedSlotMode = obj.optInt("aetherFixedSlotMode", 0).coerceIn(0, 2)
+                ),
                 enabled = obj.optBoolean("enabled", defaults.enabled),
                 width = safeFloat("width", defaults.width, MIN_WIDTH, MAX_WIDTH),
                 height = safeFloat("height", defaults.height, MIN_HEIGHT, MAX_HEIGHT),

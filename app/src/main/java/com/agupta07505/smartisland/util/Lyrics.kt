@@ -84,13 +84,18 @@ object Lyrics {
         val key = title.trim().lowercase() + "|" + artist.orEmpty().trim().lowercase() +
             "|" + (durationMs / 1000)
         cache[key]?.let { return it }
+        // Aether v1.2: lyrics that loaded once are kept on the phone and show without internet.
+        LyricsDiskCache.read(key)?.let { cache[key] = it; return it }
         val result = try {
             lookup(title, artist, durationMs)
         } catch (e: Exception) {
             Log.w(TAG, "Lyrics lookup failed: ${e.message}")
             LyricsResult.NotFound
         }
-        if (result !is LyricsResult.NotFound) cache[key] = result
+        if (result !is LyricsResult.NotFound) {
+            cache[key] = result
+            LyricsDiskCache.write(key, result)
+        }
         return result
     }
 

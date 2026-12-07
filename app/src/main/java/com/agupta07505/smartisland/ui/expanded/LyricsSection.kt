@@ -23,6 +23,8 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -51,6 +53,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.changedToUp
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -78,6 +83,8 @@ private sealed interface LyricsUi {
 @Composable
 private fun rememberLyricsUi(title: String?, artist: String?, durationMs: Long): LyricsUi {
     val trackTitle = title?.takeIf { it.isNotBlank() }
+    val appContext = androidx.compose.ui.platform.LocalContext.current.applicationContext
+    com.agupta07505.smartisland.util.LyricsDiskCache.init(java.io.File(appContext.filesDir, "lyrics"))
     val ui by produceState<LyricsUi>(LyricsUi.Loading, trackTitle, artist, durationMs / 1000) {
         if (trackTitle == null) {
             value = LyricsUi.NotFound
@@ -172,13 +179,52 @@ fun LyricsSection(
                 onClick = onTap
             )
     ) {
-        Text(
-            "LYRICS",
-            color = palette.textSecondary,
-            fontSize = 10.sp,
-            fontWeight = FontWeight.SemiBold
-        )
+        val shareContext = androidx.compose.ui.platform.LocalContext.current
+        val shareIndex = (ui as? LyricsUi.Synced)?.let { rememberCurrentLineIndex(it.lines, position) } ?: 0
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+            Text(
+                "LYRICS",
+                color = palette.textSecondary,
+                fontSize = 10.sp,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.weight(1f)
+            )
+            val shareable = ui is LyricsUi.Synced || ui is LyricsUi.Plain
+            if (shareable) {
+                Text(
+                    "Share card",
+                    color = palette.text,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(10.dp))
+                        .clickable {
+                            val picked = when (val u = ui) {
+                                is LyricsUi.Synced -> com.agupta07505.smartisland.util.LyricsShare.pickSynced(u.lines, shareIndex)
+                                is LyricsUi.Plain -> com.agupta07505.smartisland.util.LyricsShare.pickPlain(u.text)
+                                else -> emptyList()
+                            }
+                            com.agupta07505.smartisland.util.LyricsShare.share(
+                                shareContext,
+                                title?.takeIf { it.isNotBlank() } ?: "Song",
+                                artist,
+                                picked
+                            )
+                        }
+                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                )
+            }
+        }
         Spacer(Modifier.height(6.dp))
+        // Aether v1.2.2: the lyrics display is its own tap target for the focus view
+        // (see lyricsFocusTap below). The header row above keeps the section's
+        // clickable; the lines themselves sit inside scrollable containers, which
+        // used to keep taps on them from ever reaching that clickable.
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .lyricsFocusTap(onTap)
+        ) {
         when (val state = ui) {
             LyricsUi.Loading -> Text(
                 "Loading lyrics…",
@@ -235,8 +281,39 @@ fun LyricsSection(
                 }
             }
         }
+        }
     }
 }
+
+/**
+ * Aether v1.2.2: tap target for the lyrics display area. The synced line list (and
+ * the plain-text scroller) are scrollable, and a scrollable child keeps the taps
+ * that land on it away from the section Column's own clickable — so taps on the
+ * lines never reached the focus view. This watcher runs in the INITIAL pointer
+ * pass, ahead of the child's scroll handling: it fires [onTap] when a press is
+ * released without ever moving past the touch slop, and it consumes nothing, so
+ * scrolling the lines, the karaoke auto-scroll and every other control on the
+ * card behave exactly as before.
+ */
+private fun Modifier.lyricsFocusTap(onTap: () -> Unit): Modifier =
+    pointerInput(onTap) {
+        awaitEachGesture {
+            val down = awaitFirstDown(pass = PointerEventPass.Initial)
+            var scrolled = false
+            while (true) {
+                val event = awaitPointerEvent(PointerEventPass.Initial)
+                val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                if ((change.position - down.position).getDistance() > viewConfiguration.touchSlop) {
+                    scrolled = true
+                }
+                if (change.changedToUp()) {
+                    if (!scrolled) onTap()
+                    break
+                }
+                if (!change.pressed) break
+            }
+        }
+    }
 
 /**
  * MH fork (v5): the lyrics-only focus view that replaces the whole music card

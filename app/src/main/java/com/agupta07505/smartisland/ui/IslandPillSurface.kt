@@ -52,7 +52,9 @@ internal fun Modifier.islandPillSurface(
      */
     shellHidden: () -> Boolean = { false },
     /** The look of the expanded island (light or dark). */
-    palette: IslandPalette = IslandPalette.Dark
+    palette: IslandPalette = IslandPalette.Dark,
+    /** Aether v1.2: the colour of the island's edge (null: no edge), read while drawing. */
+    edgeColor: () -> androidx.compose.ui.graphics.Color? = { null }
 ): Modifier = this
         .islandAnimatedSize({
             // Landscape split: the shell's width is a direct function of the split progress (model/SplitShell.kt), so
@@ -182,6 +184,12 @@ internal fun Modifier.islandPillSurface(
             expandedFraction = { layout.expandProgress },
             // The cards do not slide under the finger (the island leans with them inside it) and the two cards of a
             // swap are one card apart, so there is no strip of bare shell to cover: the shell keeps its own opacity.
+            alpha = { shellOpacity() * layout.singleSurfaceAlpha }
+        )
+        .islandAccentEdge(
+            radius = { layout.safeRadius },
+            squareTop = squareTop,
+            color = edgeColor,
             alpha = { shellOpacity() * layout.singleSurfaceAlpha }
         )
         .lockCueOutline(
