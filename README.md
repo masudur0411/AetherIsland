@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.png" width="120" height="120" alt="Aether Island Logo" />
+  <img src="assets/app-icon.jpg" width="120" height="120" alt="Aether Island Logo" />
 </p>
 
 <h1 align="center">Aether Island</h1>
@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-1.1.5-blue?style=for-the-badge" alt="Version 1.1.5" />
+  <img src="https://img.shields.io/badge/Version-1.2.2-blue?style=for-the-badge" alt="Version 1.2.2" />
   <img src="https://img.shields.io/badge/Platform-Android%208.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 8.0+" />
   <img src="https://img.shields.io/badge/License-GPL--3.0-3b82f6?style=for-the-badge&logo=gnu&logoColor=white" alt="GPL-3.0" />
   <img src="https://img.shields.io/badge/Package-com.aetherisland.app-lightgrey?style=for-the-badge" alt="Package com.aetherisland.app" />
@@ -40,11 +40,15 @@ The headline feature. When a song plays, the island can fetch **synced lyrics an
 
 For Hindi tracks, a synced **Devanagari** version is preferred when one is available.
 
+- **Lyrics share card** — turn the current lyric moment into a styled 1080×1350 image and share it from the lyrics view
+- **Offline lyrics cache** — lyrics once fetched are kept on the device, so the same song shows its lyrics again without a network connection
+
 ### Notifications in the island
 
 - Notification cards for messaging and other apps, with the app icon, message text and the notification's own action chips (for example WhatsApp's or Telegram's own reply/read/mute actions)
 - Cards expand from the compact pill; grouped notifications are collected into one card
 - **Per-app island control** — choose which apps may appear on the island (with a master switch)
+- **Per-app time windows** — an app can be limited to showing on the island only inside the hours you set
 - **Notification history (opt-in, off by default)** — if you switch it on, notifications are kept in a local on-device database with a **72-hour default retention** that you can change or clear at any time. See [Privacy](#privacy)
 
 ### Music
@@ -52,6 +56,7 @@ For Hindi tracks, a synced **Devanagari** version is preferred when one is avail
 - Music card with album art that **slowly rotates while a track is playing**, a **wavy seek bar**, and transport controls
 - **Previous / Play-Pause / Next are always shown** in the expanded card. Next uses the player session's skip action when the app offers one, and falls back to a system media key when it doesn't
 - A small **equalizer animation** in the expanded music card (a state-driven visual indicator, not a live audio visualiser — can be switched off)
+- **Album-art edge colour** — the island's edge glow can take its colour from the current track's artwork (per-app edge colours can override it)
 
 ### Calls
 
@@ -62,13 +67,14 @@ For Hindi tracks, a synced **Devanagari** version is preferred when one is avail
 ### Two islands at once
 
 - **Dual island split** — a second, smaller companion pill can sit alongside the main island so two live items (for example a call and music) don't have to fight for one spot
+- **Fixed slots** — music and timer can hold their slots together instead of replacing each other (a call or navigation card always takes over)
 
 ### Live activities and system events
 
 - **Timers and stopwatches** from clock apps, with live countdowns
 - **Navigation** — next turn, distance and ETA while you navigate
 - **Downloads and uploads** with live progress and transfer speed
-- **Charging** — with **live wattage and estimated time-to-full**
+- **Charging** — with **live wattage and estimated time-to-full**, shown on the compact pill as well as the expanded card, plus a choice of charging animation styles (**Pulse, Wave, Bolt**)
 - Battery, Wi-Fi, VPN, Bluetooth, USB, headphones, hotspot, flashlight and recording events
 - **Next alarm** indicator (opt-in)
 
@@ -83,11 +89,16 @@ For Hindi tracks, a synced **Devanagari** version is preferred when one is avail
 
 ### Make it yours
 
-- Island **size and position sliders**, separate portrait/landscape behaviour, lock-screen presets
+- **Themes and accent colours** — six island themes (Classic, Midnight, Aurora, Sunset, Ocean, Rose) with a choice of accent colours
+- Island **size and position sliders**, one-tap position presets, separate portrait/landscape behaviour, lock-screen presets
 - **Gesture actions** — assign actions to gestures on the island
 - **Invisible idle** (opt-in) — the island can hide completely while nothing is happening
 - Idle widgets (clock, weather from Open-Meteo, next alarm, net speed and more) when nothing else is showing
-- Every feature above has its own switch in Settings — most Aether additions live in the "Aether Island v1.1" settings section
+- Every feature above has its own switch in Settings — Aether additions live in the "Aether Island v1.1" and "Aether Island v1.2" settings sections
+
+### Demo samples
+
+- A built-in **Demo tab** posts sample cards to the island so you can try every feature instantly — Power, Connectivity and Activities samples, plus dedicated **Aether v1.1** and **Aether v1.2** sets covering themes, charging animations, the lyrics card, fixed slots and more. Clearing the samples restores your own look
 
 ### Updates
 
