@@ -89,7 +89,8 @@ object PrivacyDotMonitor {
                     publish()
                 }
             }
-            cm?.registerAvailabilityCallback(executor, cb)
+            // The Executor overload needs API 28; the Handler overload works on minSdk 26.
+            cm?.registerAvailabilityCallback(cb, handler)
             cameraCallback = cb
             cameraWatching = cm != null
         }

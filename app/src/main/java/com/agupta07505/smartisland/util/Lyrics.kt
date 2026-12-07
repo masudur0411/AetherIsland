@@ -267,7 +267,7 @@ object Lyrics {
     }
 
     private fun unwrapPayload(raw: String): String? {
-        var value = raw.replace("﻿", "").trim()
+        var value = raw.replace("\uFEFF", "").trim()
         if (value.startsWith("```")) {
             val lines = value.lineSequence().drop(1).toList()
             value = (if (lines.lastOrNull()?.trim() == "```") lines.dropLast(1) else lines)
