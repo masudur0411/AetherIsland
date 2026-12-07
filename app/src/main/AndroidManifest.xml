@@ -14,6 +14,8 @@
     <!-- Aether v1.1: the screenshot card reads the newest screenshot from the media store.
          Asked at runtime only when the user switches the screenshot card on. -->
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <!-- Android 14+: lets the app keep working when the user grants partial (selected) photo access. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
