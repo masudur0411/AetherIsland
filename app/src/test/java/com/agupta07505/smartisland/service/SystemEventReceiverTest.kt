@@ -56,6 +56,11 @@ class SystemEventReceiverTest {
         val repo = mockk<SmartIslandNotificationRepository>(relaxed = true)
         val receiver = SystemEventReceiver(repo)
         val context = mockk<Context>()
+        // The charging-wattage line reads the BatteryManager and the intent's voltage extra.
+        val batteryManager = mockk<BatteryManager>()
+        every { batteryManager.getLongProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW) } returns Long.MIN_VALUE
+        every { batteryManager.computeChargeTimeRemaining() } returns -1L
+        every { context.getSystemService(Context.BATTERY_SERVICE) } returns batteryManager
 
         fun plugIntent(action: String) = mockk<Intent>().also {
             every { it.action } returns action
@@ -64,6 +69,7 @@ class SystemEventReceiverTest {
             every { it.getIntExtra(BatteryManager.EXTRA_SCALE, -1) } returns 100
             every { it.getIntExtra(BatteryManager.EXTRA_PLUGGED, -1) } returns BatteryManager.BATTERY_PLUGGED_AC
             every { it.getIntExtra(BatteryManager.EXTRA_STATUS, -1) } returns BatteryManager.BATTERY_STATUS_CHARGING
+            every { it.getIntExtra(BatteryManager.EXTRA_VOLTAGE, -1) } returns -1
         }
 
         receiver.onReceive(context, plugIntent(Intent.ACTION_POWER_CONNECTED))
